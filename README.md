@@ -8,10 +8,14 @@ Using **74,621 Calgary reviews**, I tested how often a model could tell whether 
 
 ## What would we know on publication day?
 
-Readers can mark a review as “useful”, “funny” or “cool”. Those votes accumulate after publication. A model that uses them has information it would lack the moment a review goes live.
+Readers can mark a review as “useful”, “funny” or “cool”. Those votes arrive after publication. I wanted to know how much accuracy I’d give up if I had to make a prediction the moment a review went live.
 
-The best score with reader votes was 84.2%. The two random forest runs also tested different numbers of trees, so the 0.7 percentage point gap cannot be attributed to the votes alone.
+The best score with votes was 84.2%. The two random forest runs also tested different numbers of trees, so the 0.7 percentage point gap can’t be attributed to reader reactions alone.
 
-## How I measured it
+## From words to stars
 
-I grouped one to three stars together and four to five together. The filtered sample covers 2010–19. The notebook uses a 2,500-word vocabulary and reserves 20% of reviews for testing. It builds the vocabulary before the split, and reviews of the same business can appear on both sides. The scores describe this particular split.
+I grouped reviews of four or five stars together and put the rest in a second group. A three-star review can be lukewarm, so calling everything in that second group “negative” would be a stretch.
+
+I used **scikit-learn** in Python to count words in each review. I ran a decision tree, **multinomial Naive Bayes** and a random forest with and without the vote counts. I set aside 20% of the 2010–19 sample for testing, keeping the balance of the two rating groups.
+
+The notebook builds its 2,500-word vocabulary before splitting the data. Reviews of the same business can also end up on both sides. A tougher test would keep entire businesses out of training and build the vocabulary on the training reviews alone.
