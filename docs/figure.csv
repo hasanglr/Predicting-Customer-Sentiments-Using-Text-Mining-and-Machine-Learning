@@ -1,0 +1,4 @@
+model,text_only_accuracy_pct,with_reactions_accuracy_pct
+Decision tree,75.4,75.5
+Naive Bayes,82.2,82.2
+Random forest,83.5,84.2
